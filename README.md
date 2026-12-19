@@ -1,5 +1,7 @@
 # RelavanSee
 
+[Open RelavanSee](https://relavansee.onrender.com)
+
 Explore an idea before building it. Enter a short description, inspect public GitHub projects with overlapping vocabulary and revise your idea. Reports can be saved for seven days in MongoDB and reopened in the same browser.
 
 ![Desktop search](docs/home-1366.png)
