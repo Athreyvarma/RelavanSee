@@ -7,21 +7,30 @@
     "node": ">=22.13.0 <25"
   },
   "scripts": {
-    "dev": "concurrently -k \"node --watch server/index.js\" \"vite client\"",
+    "dev": "concurrently -k \"node --watch server/src/server.js\" \"vite client\"",
     "build": "vite build client",
-    "start": "node server/index.js",
+    "start": "node server/src/server.js",
     "test": "node --test"
   },
   "dependencies": {
+    "dotenv": "^17.2.0",
     "express": "^5.1.0",
-    "mongoose": "^8.18.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "lucide-react": "^1.94.0",
+    "mongoose": "9.13.6",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "dotenv": "^17.2.0"
+    "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
-    "vite": "^7.1.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^5.2.0",
     "concurrently": "^9.2.0",
-    "supertest": "^7.1.4"
+    "mingo": "^7.2.8",
+    "supertest": "^7.1.4",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.1.0"
   }
 }
