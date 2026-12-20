@@ -321,6 +321,9 @@ export function ResultsPage() {
         </div>
       </section>
 
+      {/* Rule-based Differentiation Suggestions */}
+      <SuggestionsList suggestions={report.suggestions} />
+
       {/* Retrieved Evidence / Ranked Matches */}
       <section className="space-y-6">
         <div>
@@ -387,9 +390,6 @@ export function ResultsPage() {
           </div>
         )}
       </section>
-
-      {/* Rule-based Differentiation Suggestions */}
-      <SuggestionsList suggestions={report.suggestions} />
 
       {/* Score Explanation & Limitations */}
       <section className="print-card grid grid-cols-1 gap-4 rounded-2xl border border-slate-800 bg-[#111827] p-6 md:grid-cols-2">

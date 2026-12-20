@@ -8,13 +8,13 @@ export function SuggestionsList({ suggestions = [] }) {
     <section className="space-y-4">
       <div>
         <div className="flex items-center gap-2">
-          <Lightbulb className="h-5 w-5 text-[#C77DFF]" aria-hidden="true" />
+          <Lightbulb className="h-5 w-5 shrink-0 text-[#C77DFF]" aria-hidden="true" />
           <h2 className="text-xl font-bold text-[#F8FAFC]">
-            Opportunities to investigate
+            Suggestions to Improve Your Idea
           </h2>
         </div>
         <p className="mt-1 text-sm text-[#94A3B8]">
-          Deterministic, rule-based directions to explore for differentiation. RelavanSee does not claim retrieved projects lack these features without manual inspection.
+          These rule-based suggestions draw on your description. Check the projects below to see which features they already offer.
         </p>
       </div>
 
