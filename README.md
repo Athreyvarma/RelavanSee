@@ -9,9 +9,27 @@ RelavanSee helps students, developers, and hackathon participants quickly check 
 
 > **Honest framing:** RelavanSee measures relevancy and textual similarity across retrieved public project metadata only. It cannot guarantee originality, legal uniqueness, patent eligibility, or plagiarism detection.
 
-![RelavanSee home page](docs/home-1366.jpg)
+[Desktop home page](docs/home-1366.jpg) · [Mobile home page](docs/home-390.jpg)
 
-[Mobile view](docs/home-390.jpg) · [Analysis results](docs/results.jpg)
+## How it works
+
+### 1. Describe the idea
+
+A student wants to connect restaurants with nearby NGOs to redistribute surplus food. They choose a global search and enable saving the report for seven days.
+
+![Analysis form with Smart Surplus Food Redistribution, global search and saving enabled](docs/workflow-input.jpg)
+
+### 2. Review matches and suggestions
+
+In this example, RelavanSee analyzed 10 GitHub repositories. The closest text match scored **30%**. This score measures overlap in wording. It cannot establish how original the idea is. Suggested improvements include prioritizing pickups by expiry time and matching donations to NGO demand.
+
+![Saved analysis showing the 30% top match, shared keywords and suggested improvements](docs/workflow-score.jpg)
+
+### 3. Reopen a saved report
+
+The dashboard summarizes analyses saved in the current browser session. Select **Smart Surplus Food Redistribution** under **Recent saved analyses** to revisit the report.
+
+![Dashboard with one saved analysis, a 30% average top match and a link to the food redistribution report](docs/workflow-dashboard.jpg)
 
 ## Problem & Solution
 
