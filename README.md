@@ -1,75 +1,160 @@
 # RelavanSee
 
-> *"Check your idea's originality before the world checks it for you."*
+*Check your idea’s originality before the world checks it for you.*
 
-**Live deployment:** https://relavansee.onrender.com  
-**Repository:** https://github.com/Athreyvarma/RelavanSee
+RelavanSee helps students and hackathon teams find projects similar to their idea. Describe what you want to build, compare it with public GitHub repositories, and explore ways to make it more useful.
 
-RelavanSee helps students, developers, and hackathon participants quickly check whether similar public projects already exist before investing weeks building. Describe your idea, discover related repositories, inspect transparent textual overlap, and explore practical directions to differentiate.
+---
 
-> **Honest framing:** RelavanSee measures relevancy and textual similarity across retrieved public project metadata only. It cannot guarantee originality, legal uniqueness, patent eligibility, or plagiarism detection.
+## 🚀 Live Demo
 
-[Desktop home page](docs/home-1366.jpg) · [Mobile home page](docs/home-390.jpg)
+**[Try RelavanSee](https://relavansee.onrender.com)** · [View the walkthrough](#how-it-works) · [Read the Code0 notes](docs/CODE0_USAGE.md)
 
-## How it works
+Try the **Food donation** example and select **Analyze Idea**. The free Render service may take a minute to wake up after inactivity.
+
+---
+
+## 🧩 Tech Stack
+
+* **React, Vite & Tailwind CSS** — Responsive forms and results pages
+* **Node.js & Express** — REST API, input validation and rate limiting
+* **MongoDB Atlas & Mongoose** — Saved reports and search cache
+* **GitHub Search API** — Public repository names, descriptions and topics
+* **Recharts** — Dashboard charts
+* **Node.js test runner & Supertest** — Unit and API tests
+
+---
+
+## ✨ Key Features
+
+1. **Find similar projects**
+
+   Search globally or add a country or region. Open the original repositories to see what their authors built.
+
+2. **Understand the match**
+
+   Compare highlighted keywords and see which terms the projects share with your idea.
+
+3. **Explore improvements**
+
+   Get rule-based suggestions before the repository list. For a food donation app, you might prioritize pickups by expiry time.
+
+4. **Save and revisit reports**
+
+   Save a report for seven days, reopen it from the dashboard, revise the idea or print the results. History belongs to the browser session that created it.
+
+---
+
+<a id="how-it-works"></a>
+
+## 📸 How It Works
 
 ### 1. Describe the idea
 
-A student wants to connect restaurants with nearby NGOs to redistribute surplus food. They choose a global search and enable saving the report for seven days.
+A student wants to connect restaurants with nearby NGOs so volunteers can collect surplus food. They choose a global search and enable saving.
 
-![Analysis form with Smart Surplus Food Redistribution, global search and saving enabled](docs/workflow-input.jpg)
+![Food redistribution idea with global search and saving enabled](docs/workflow-input.jpg)
 
-### 2. Review matches and suggestions
+### 2. Review the results
 
-In this example, RelavanSee analyzed 10 GitHub repositories. The closest text match scored **30%**. This score measures overlap in wording. It cannot establish how original the idea is. Suggested improvements include prioritizing pickups by expiry time and matching donations to NGO demand.
+RelavanSee compared the idea with **10 public repositories**. The closest text match scored **30%**. The report suggests prioritizing urgent pickups and matching donations to NGO demand.
 
-![Saved analysis showing the 30% top match, shared keywords and suggested improvements](docs/workflow-score.jpg)
+![Report showing the 30% top match, shared keywords and suggestions](docs/workflow-score.jpg)
 
-### 3. Reopen a saved report
+> **How to read the score**  
+> A 30% match measures overlap in wording. It does not mean the idea is 70% original. Two teams can describe the same solution in different words.
 
-The dashboard summarizes analyses saved in the current browser session. Select **Smart Surplus Food Redistribution** under **Recent saved analyses** to revisit the report.
+### 3. Reopen the saved report
 
-![Dashboard with one saved analysis, a 30% average top match and a link to the food redistribution report](docs/workflow-dashboard.jpg)
+Select **Smart Surplus Food Redistribution** under **Recent saved analyses** to revisit the report.
 
-## Problem & Solution
+![Dashboard showing one saved analysis and its 30% top match](docs/workflow-dashboard.jpg)
 
-- **Problem:** Manually searching multiple repositories and comparing project ideas takes hours and is easy to skip during hackathons or capstone planning.
-- **Solution:** RelavanSee extracts meaningful domain keywords, searches GitHub (plus optional Devpost/Devfolio web search), scores overlap using deterministic TF-IDF + cosine similarity, surfaces matched/unmatched terms, and suggests rule-based differentiation opportunities.
+[Desktop preview](docs/home-1366.jpg) · [Mobile preview](docs/home-390.jpg)
 
-## Key Features
+---
 
-- **Landing Page:** Clear overview, interactive example ideas, How It Works, Similarity Engine explanation, FAQ, and honest disclaimer.
-- **Idea Analysis Form:** Optional title & category (11 categories), required description (10–1,000 characters), live counter, validation, clear/retry, double-submit guard, and **Global / National / Regional** search scope.
-- **Scope-Aware Search Discovery:** GitHub Search API primary provider (works without a key; optional `GITHUB_TOKEN`), optional compliant hackathon provider (`google`, `serper`, or `brave` restricted to `devpost.com` and `devfolio.co`), canonical URL deduplication, 24-hour MongoDB search cache (never caches failures or private idea text), and local-only `MOCK_MODE=true` fixtures (disabled in production).
-- **Transparent Similarity Engine:** Pure JavaScript normalization, stopword & filler removal, TF-IDF weighting, cosine similarity (`0–100%`), and heuristic bands (`0–29` low, `30–59` moderate, `60–79` high, `80–100` very high). Regional keyword matching is kept strictly separate from textual similarity scores, and wider results are always grouped separately.
-- **Rule-Based Differentiation Engine:** Deterministic suggestions framed strictly as opportunities to investigate (expiry prioritization, offline use, accessibility, regional languages, CI/CD integration, measurable outcomes).
-- **Session-Isolated History & Dashboard:** Anonymous random HttpOnly session cookie, 7-day MongoDB TTL retention, search/filter/sort, delete confirmation, revise & re-analyze, and a real-data-only Dashboard with Recharts visualizations.
-- **Printable Report:** Browser `@media print` stylesheet (no external PDF library required).
+## ⚙️ Getting Started
 
-## Tech Stack
+Use **Node.js 24** and npm. The commands below work in Windows PowerShell.
 
-- **Frontend:** React 19, Vite 7, Tailwind CSS 4, React Router DOM 7, Lucide React, Recharts 3
-- **Backend:** Node.js (ES modules), Express 5, Helmet, `express-rate-limit`
-- **Database:** MongoDB Atlas with Mongoose 9.13.6 (`Report` 7-day TTL + `SearchCache` 24-hour TTL)
-- **Testing:** Built-in `node:test`, `assert/strict`, `supertest`
-- **Deployment:** Render (single Node.js web service serving the Vite production build)
+### 1. Clone the repository
 
-## Architecture
+```powershell
+git clone https://github.com/Athreyvarma/RelavanSee.git
+cd RelavanSee
+```
+
+### 2. Install dependencies
+
+```powershell
+npm ci
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Set `MONGODB_URI` in your local `.env` to enable history, dashboard statistics and caching. You can still analyze ideas without MongoDB. Keep credentials out of Git.
+
+<details>
+<summary>Environment variables and optional search providers</summary>
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `NODE_ENV` | Optional | `development` or `production` |
+| `PORT` | Optional | HTTP port (defaults to `5500`) |
+| `MONGODB_URI` | For saving and caching | MongoDB connection string for 7-day history and 24-hour search cache |
+| `GITHUB_TOKEN` | Optional | Raises GitHub Search API rate limits |
+| `SEARCH_PROVIDER` | Optional | `google`, `serper`, or `brave` to enable Devpost/Devfolio search |
+| `SEARCH_API_KEY` | Optional | API key for the chosen `SEARCH_PROVIDER` |
+| `SEARCH_ENGINE_ID` | Optional | Required only when `SEARCH_PROVIDER=google` |
+| `MOCK_MODE` | Optional | `true` serves sample fixtures offline (default `false`; disabled in production) |
+| `CORS_ORIGIN` | Optional | Comma-separated origins if serving frontend separately |
+| `COOKIE_SECURE` | Optional | Overrides cookie `Secure` flag (defaults to `true` in production) |
+
+See [.env.example](.env.example) for the full configuration.
+
+</details>
+
+### 3. Run the app
+
+```powershell
+npm run dev
+```
+
+Open [the React app](http://localhost:5173) and check [API health](http://localhost:5500/api/health). Look for `database: connected` before testing saved reports.
+
+---
+
+## 🧠 Architecture & Similarity Scoring
+
+The React form sends an idea to Express. Middleware validates the request, controllers pass it to services that coordinate search and scoring, and repositories handle MongoDB reads and writes.
 
 ```mermaid
-flowchart LR
-  UI["React + Vite + Tailwind"] --> API["Express 5 API (Helmet, Rate Limit, Validator)"]
+flowchart TD
+  UI["React + Vite + Tailwind"] --> API["Express API + validation"]
   API --> CTRL["Controllers"]
   CTRL --> SVC["Services"]
   SVC --> ALGO["Algorithms (TF-IDF + Cosine)"]
-  SVC --> PROV["Search Providers (GitHub, Optional Hackathon, Mock)"]
+  SVC --> PROV["Search providers"]
   SVC --> REPO["Repositories (Mongoose)"]
   REPO --> DB[("MongoDB Atlas")]
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full layer breakdown.
+**TF-IDF** gives more weight to distinctive words. **Cosine similarity** compares the weighted terms in your description with each repository’s public metadata. Regional keywords help group results without changing the score.
 
-## Folder Structure
+<details>
+<summary>Scoring steps and score bands</summary>
+
+1. Lowercase text, remove punctuation, tokenize, and drop English stopwords and generic filler terms (`app`, `mobile`, `connect`, `system`, etc.).
+2. Rank remaining domain keywords by frequency and term specificity. Build up to 2 focused queries per provider.
+3. Combine the user's description and each retrieved project's name, description, and topics into a corpus.
+4. Compute normalized Term Frequency (TF), smoothed Inverse Document Frequency (IDF), and dense TF-IDF vectors.
+5. Calculate cosine similarity using `(A · B) / (||A|| × ||B||)` and clamp to `0–100%`.
+6. Classify the highest retrieved score into a heuristic band (`0–29` low, `30–59` moderate, `60–79` high, `80–100` very high).
+
+</details>
+
+<details>
+<summary>Project structure and API endpoints</summary>
 
 ```text
 RelavanSee/
@@ -94,52 +179,6 @@ RelavanSee/
   .env.example, .gitignore, .node-version, package.json, package-lock.json
 ```
 
-## Local Setup (Windows PowerShell)
-
-**Prerequisites:** Node.js `>=22.13.0 <25` (`.node-version` uses `24`), npm, and optionally a MongoDB Atlas or local MongoDB URI.
-
-```powershell
-npm ci
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-# Set MONGODB_URI in .env to enable saved reports.
-npm test
-npm run build
-npm start
-```
-
-Open `http://localhost:5500` and check `http://localhost:5500/api/health`. For development with hot reload, run `npm run dev` and open the Vite URL (default `http://localhost:5173`, which proxies `/api` to port `5500`).
-
-## Environment Variables
-
-Only variables actually read by the application are listed in `.env.example`:
-
-| Variable | Required | Purpose |
-|---|---|---|
-| `NODE_ENV` | Optional | `development` or `production` |
-| `PORT` | Optional | HTTP port (defaults to `5500`) |
-| `MONGODB_URI` | Optional* | MongoDB connection string for 7-day history and 24-hour search cache |
-| `GITHUB_TOKEN` | Optional | Raises GitHub Search API rate limits |
-| `SEARCH_PROVIDER` | Optional | `google`, `serper`, or `brave` to enable Devpost/Devfolio search |
-| `SEARCH_API_KEY` | Optional | API key for the chosen `SEARCH_PROVIDER` |
-| `SEARCH_ENGINE_ID` | Optional | Required only when `SEARCH_PROVIDER=google` |
-| `MOCK_MODE` | Optional | `true` serves sample fixtures offline (default `false`; disabled in production) |
-| `CORS_ORIGIN` | Optional | Comma-separated origins if serving frontend separately |
-| `COOKIE_SECURE` | Optional | Overrides cookie `Secure` flag (defaults to `true` in production) |
-
-*Without `MONGODB_URI`, live idea analysis still works; history and dashboard clearly report `503` unavailable.
-
-## Similarity Algorithm (Plain Explanation)
-
-1. Lowercase text, remove punctuation, tokenize, and drop English stopwords and generic filler terms (`app`, `mobile`, `connect`, `system`, etc.).
-2. Rank remaining domain keywords by frequency and term specificity; build up to 2 focused queries per provider.
-3. Combine the user's description and each retrieved project's name, description, and topics into a corpus.
-4. Compute normalized Term Frequency (TF), smoothed Inverse Document Frequency (IDF), and dense TF-IDF vectors.
-5. Calculate cosine similarity: `(A · B) / (||A|| × ||B||)` and clamp to `0–100%`.
-6. Classify the highest retrieved score into a heuristic band (`0–29` low, `30–59` moderate, `60–79` high, `80–100` very high).
-
-## API Summary
-
-See [docs/API.md](docs/API.md) for full request/response envelopes:
 - `GET /api/health`
 - `POST /api/check-idea`
 - `POST /api/history`
@@ -148,31 +187,67 @@ See [docs/API.md](docs/API.md) for full request/response envelopes:
 - `DELETE /api/history/:id`
 - `GET /api/dashboard/stats`
 
-## Verification
+</details>
 
-All 23 automated tests passed. The production build succeeded and npm audit reported zero known vulnerabilities at review time. See the [test record](docs/TESTING.md) for coverage and remaining live checks.
+[Architecture guide](docs/ARCHITECTURE.md) · [API reference](docs/API.md)
 
-## Deployment (Render)
+---
 
-Use one Render Node.js web service connected to this repository:
-- **Build command:** `npm ci --include=dev && npm run build`
-- **Start command:** `npm start`
-- **Environment variables:** `NODE_ENV=production`, `MONGODB_URI=<your-atlas-uri>` (plus optional `GITHUB_TOKEN`, `SEARCH_PROVIDER`, `SEARCH_API_KEY`).
-- **Health check path:** `/api/health`
+## 🧪 Testing
 
-## Known Limitations & Future Improvements
+```powershell
+npm test
+```
 
-- Textual similarity misses synonyms/paraphrases and private or commercial projects not indexed publicly.
-- Regional search uses **keyword-based regional relevance** rather than verified geolocation metadata.
-- GitHub rate limits can interrupt searches. Results vary as public repositories change.
-- Saved history belongs to the current browser session. MongoDB removes expired documents asynchronously.
+**23 tests passed** in the release check. The suite covers scoring, input validation, provider errors, session isolation and dashboard totals. Live checks also covered saving, reopening and deleting a report.
 
-## AI development experience
+[Testing guide](docs/TESTING.md)
 
-ChatGPT helped build the prototype and review the release. Antigravity helped organize the MERN code into layers and wrote tests. The following activities used the Code0 VS Code extension.
+---
 
-1. **Dependency audit.** Code0 traced two critical package findings to the MongoDB driver under Mongoose. I installed Mongoose 9.13.6 manually and confirmed driver 7.9.1 with npm ls. The audit cleared, all 20 existing tests passed and the build succeeded.
-2. **Request flow.** Code0 mapped the path from the React form through Express to search and persistence. I checked the health endpoint before and after configuring Atlas and tried the local app. History was unavailable until the connection succeeded.
-3. **Improvement plan.** Code0 proposed dashboard aggregation fixes, stricter provider URL validation and loading secondary pages on demand. ChatGPT implemented the changes separately and ran the expanded tests and browser checks. All 23 tests passed. The entry script fell from 800 KB to 293 KB before compression.
+## 🤖 AI Development Experience
 
-[Code0 verification notes](docs/CODE0_USAGE.md)
+I used the **Code0 VS Code extension** for three development activities.
+
+1. **Dependency audit**
+
+   Code0 traced two critical findings to the MongoDB driver. I upgraded Mongoose to 9.13.6 manually, confirmed driver 7.9.1 with `npm ls`, and reran the audit, tests and build. The audit cleared and all 20 existing tests passed.
+
+2. **Request flow and database connection**
+
+   Code0 mapped the path from the React form to Express and MongoDB. I checked the health endpoint before and after connecting Atlas and confirmed that history became available.
+
+3. **Dashboard and performance review**
+
+   Code0 suggested fixing dashboard totals, validating provider URLs and loading secondary pages on demand. ChatGPT implemented the changes and ran the expanded checks. All 23 tests passed, and the initial JavaScript bundle dropped from 800 KB to 293 KB before compression.
+
+Antigravity helped organize the application into layers and write tests. ChatGPT also helped with the prototype and release review.
+
+[Detailed Code0 activity log](docs/CODE0_USAGE.md)
+
+---
+
+## 🚢 Build & Deployment
+
+```powershell
+npm run build
+npm start
+```
+
+Open [localhost:5500](http://localhost:5500). Express serves both the React build and the API.
+
+| Render setting | Value |
+| --- | --- |
+| Build command | `npm ci --include=dev && npm run build` |
+| Start command | `npm start` |
+| Environment | `NODE_ENV=production` and a private `MONGODB_URI` |
+| Health check | `/api/health` |
+
+---
+
+## 📌 Known Limitations
+
+* The live demo searches GitHub. Private projects and unindexed work are outside its coverage.
+* Search results can change as repositories are updated. GitHub rate limits can interrupt searches.
+* Regional matches rely on keywords. They do not verify a project's location.
+* MongoDB removes expired records asynchronously.
